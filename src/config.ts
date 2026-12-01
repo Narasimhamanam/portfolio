@@ -108,6 +108,13 @@ export const config = {
   ] as EducationItem[],
   internships: [
     {
+      role: "Software Engineer Intern (Paid / Stipend-based)",
+      company: "Medivera Technologies Pvt Ltd",
+      period: "2026 – Present",
+      description:
+        "Stipend-based software engineering internship working on real-world product development.",
+    },
+    {
       role: "AICTE EduSkills Virtual Internship — MERN Stack",
       company: "AICTE EduSkills",
       period: "April 2026 – July 2026",
@@ -142,6 +149,19 @@ export const config = {
     "Collaborated in student technical communities promoting innovation, leadership, and peer learning.",
   ],
   experiences: [
+    {
+      position: "Software Engineer Intern (Paid)",
+      company: "Medivera Technologies Pvt Ltd",
+      period: "2026 – Present",
+      location: "India",
+      description:
+        "Stipend-based software engineering internship contributing to real-world product development.",
+      responsibilities: [
+        "Building and shipping software features in a professional engineering team",
+        "Following industry code-review and version control practices",
+      ],
+      technologies: ["Software Engineering", "Git"],
+    },
     {
       position: "MERN Stack Virtual Intern",
       company: "AICTE EduSkills",
