@@ -1,39 +1,34 @@
-# Narasimha Manam — Portfolio
+# Narasimha Manam · Liquid Aurora
 
-A responsive personal portfolio with an ivory and charcoal liquid-glass interface, an interactive Three.js workspace, scroll reveals, project case studies and a browser-local chess room.
+A responsive portfolio built with React 18, Vite, strict TypeScript, React Router, Lenis and Motion. The fonts, project captures and résumé are served locally. The site requires no API keys.
 
-## Run locally
+![Desktop portfolio preview](public/preview.jpg)
 
-Requires Node.js 22 or newer.
+## Development
+
+Use Node.js 22 or later.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Production and checks
+## Verify the production build
 
 ```sh
 npm run build
-npm run preview
 npx playwright install chromium
 npm test
+npm run preview
 ```
 
-The production build includes TypeScript checking. Playwright checks desktop and mobile layouts, project dialogs, navigation, reduced-motion behavior, chess interactions and direct routes. GitHub Actions runs the build and browser checks on pushes and pull requests.
+With the preview running, audit the mobile build in a second terminal using `npx lighthouse http://localhost:4173 --view`. Playwright checks project filters and dialogs, navigation history, the old routes, image loading, viewport overflow, email copying and PDF availability.
 
-## Structure
+## Maintenance
 
-- `src/studio/Portfolio.tsx`: portfolio content, navigation, case studies and contact interactions.
-- `src/studio/Scene.tsx`: progressively loaded 3D workspace, visibility-aware animation and cleanup.
-- `src/studio/studio.css`: responsive design and reduced-motion styles.
-- `src/studio/ChessRoom.tsx`: local chess opponent using chess.js; no API or account required.
-- `src/config.ts`: profile, contact, resume and experience data.
-
-The 3D scene retains a portrait fallback when WebGL or model loading fails. Animation can be paused and respects reduced-motion preferences. The chess opponent is a simple two-ply material search; it is not a strong chess engine. Promotions use a queen.
-
-## Deployment
-
-Existing Vercel deployment: https://narasimha-manam-portfolio.vercel.app
-
-Build command: `npm run build`; output directory: `dist`. `vercel.json` supplies the SPA rewrite for `/play` and `/myworks`. On another static host, configure an equivalent rewrite from `/*` to `/index.html` with status 200. No environment secrets are needed for the portfolio.
+- Edit the six typed project records, experience, education, skills and contact details in `src/config.ts`. Only set a demo URL after checking that the deployed interface loads.
+- The ADAM-1 Enhanced and Simha AI demos were checked on Render. Other cards link to source only. The loan dashboard simulates probabilities. Its Flask inference endpoint is separate.
+- Screenshots under `public/projects` come from local frontend builds. DSA Master uses its standalone landing screen. The loan screenshot omits the remote decorative animation. CineSnap shows the login screen.
+- The one-page PDF in `public/Narasimha-Manam-Resume.pdf` was compiled from portfolio details. Replace it at the same path when updating the résumé.
+- The styling and responsive dock live in `src/studio`. The aurora pauses in background tabs and honors reduced motion. Native view transitions enhance project details on supported browsers.
+- Vercel serves `dist` with the SPA rewrite in `vercel.json`. The legacy /myworks URL opens Projects. Unknown routes, including /play, redirect home. Review the feature branch before merging to main.
