@@ -1,26 +1,3 @@
-export interface Project {
-  id: number;
-  title: string;
-  category: string;
-  technologies: string;
-  image: string;
-  description: string;
-  capabilities: string[];
-  github: string;
-  liveDemo?: string;
-  link?: string;
-}
-
-export interface Experience {
-  position: string;
-  company: string;
-  period: string;
-  location: string;
-  description: string;
-  responsibilities: string[];
-  technologies: string[];
-}
-
 export interface Certification {
   title: string;
   issuer: string;
@@ -47,24 +24,21 @@ export const config = {
     description:
       "I'm Narasimha Manam — a Full Stack Developer and Generative AI Engineer passionate about building intelligent applications, useful AI systems, and immersive web experiences.",
     location: "Guntur, Andhra Pradesh, India",
-    resumeUrl:
-      "https://drive.google.com/file/d/1LDugxBj8h2SxtT2SgBOz6XXlQ8gmiS5v/view?usp=drive_link",
+    resumeUrl: "/Narasimha-Manam-Resume.pdf",
   },
   social: {
     github: "https://github.com/Narasimhamanam",
     linkedin: "https://www.linkedin.com/in/narasimha-manam-032a9634b",
     email: "narasimhamanam6014@gmail.com",
     location: "Guntur, Andhra Pradesh, India",
-    resumeUrl:
-      "https://drive.google.com/file/d/1LDugxBj8h2SxtT2SgBOz6XXlQ8gmiS5v/view?usp=drive_link",
+    resumeUrl: "/Narasimha-Manam-Resume.pdf",
   },
   contact: {
     email: "narasimhamanam6014@gmail.com",
     github: "https://github.com/Narasimhamanam",
     linkedin: "https://www.linkedin.com/in/narasimha-manam-032a9634b",
     location: "Guntur, Andhra Pradesh, India",
-    resumeUrl:
-      "https://drive.google.com/file/d/1LDugxBj8h2SxtT2SgBOz6XXlQ8gmiS5v/view?usp=drive_link",
+    resumeUrl: "/Narasimha-Manam-Resume.pdf",
   },
   about: {
     title: "About Me",
@@ -91,7 +65,7 @@ export const config = {
       degree: "Bachelor of Technology, Computer Science & Engineering",
       institution: "R.V.R & J.C College of Engineering",
       location: "Guntur, Andhra Pradesh",
-      period: "2023 – Present",
+      period: "2023 – 2027 (expected)",
       grade: "CGPA: 9.41 / 10",
       details:
         "Department of Computer Science & Engineering. Coursework in Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, and Artificial Intelligence. Expected Graduation: 2027.",
@@ -108,21 +82,21 @@ export const config = {
   ] as EducationItem[],
   internships: [
     {
-      role: "Software Engineer Intern (Paid / Stipend-based)",
+      role: "Software Engineering Intern",
       company: "Medivera Technologies Pvt Ltd",
       period: "2026 – Present",
       description:
-        "Stipend-based software engineering internship working on real-world product development.",
+        "Contributing to software development for Medivera’s product team.",
     },
     {
-      role: "AICTE EduSkills Virtual Internship — MERN Stack",
+      role: "MERN Stack Virtual Intern",
       company: "AICTE EduSkills",
       period: "April 2026 – July 2026",
       description:
         "Completed hands-on virtual internship focused on full-stack web development using MERN technologies (MongoDB, Express, React, Node.js).",
     },
     {
-      role: "Web Development Intern — CodSoft",
+      role: "Web Development Intern",
       company: "CodSoft",
       period: "May 2025 – June 2025",
       description:
@@ -143,179 +117,122 @@ export const config = {
       issuer: "Google",
     },
   ] as Certification[],
-  activities: [
-    "Participated in technical events, coding contests, and college hackathons.",
-    "Organized technical events as an active member of the ACM Student Chapter and Computer Science Tech Club.",
-    "Collaborated in student technical communities promoting innovation, leadership, and peer learning.",
-  ],
-  experiences: [
-    {
-      position: "Software Engineer Intern (Paid)",
-      company: "Medivera Technologies Pvt Ltd",
-      period: "2026 – Present",
-      location: "India",
-      description:
-        "Stipend-based software engineering internship contributing to real-world product development.",
-      responsibilities: [
-        "Building and shipping software features in a professional engineering team",
-        "Following industry code-review and version control practices",
-      ],
-      technologies: ["Software Engineering", "Git"],
-    },
-    {
-      position: "MERN Stack Virtual Intern",
-      company: "AICTE EduSkills",
-      period: "April 2026 – July 2026",
-      location: "Virtual / India",
-      description:
-        "Hands-on full-stack development specializing in MongoDB, Express.js, React, and Node.js REST API architectures.",
-      responsibilities: [
-        "Constructing full-stack MERN application components and stateful client interfaces",
-        "Developing secure RESTful endpoints and integrating MongoDB database schemas",
-        "Practicing version control workflows and modular architectural patterns",
-      ],
-      technologies: ["MongoDB", "Express.js", "React", "Node.js", "Git"],
-    },
-    {
-      position: "Web Development Intern",
-      company: "CodSoft",
-      period: "May 2025 – June 2025",
-      location: "Virtual / India",
-      description:
-        "Designed and implemented responsive web pages and interactive user experiences with clean HTML, CSS, and modern JavaScript.",
-      responsibilities: [
-        "Developing responsive web pages across desktop, tablet, and mobile viewports",
-        "Implementing interactive interface elements and accessible DOM structures",
-        "Optimizing page layout performance and cross-browser consistency",
-      ],
-      technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    },
-    {
-      position: "B.Tech in Computer Science & Engineering",
-      company: "R.V.R & J.C College of Engineering",
-      period: "2023 – Present",
-      location: "Guntur, Andhra Pradesh",
-      description:
-        "Undergraduate studies in Computer Science (Expected Graduation: 2027) with strong academic standing (CGPA: 9.41 / 10).",
-      responsibilities: [
-        "Maintained 9.41 CGPA across Data Structures, Algorithms, DBMS, and AI coursework",
-        "Active member of the ACM Student Chapter and Computer Science Tech Club",
-        "Participated in collegiate hackathons, technical contests, and coding competitions",
-      ],
-      technologies: ["Python", "SQL", "DBMS", "DSA", "Machine Learning"],
-    },
-    {
-      position: "Intermediate (Class XII - MPC)",
-      company: "Sri Saraswathi Junior College",
-      period: "2021 – 2023",
-      location: "Guntur, Andhra Pradesh",
-      description:
-        "Completed pre-university education in Mathematics, Physics, and Chemistry with high academic distinction (97.2%).",
-      responsibilities: [
-        "Achieved 97.2% overall aggregate score",
-        "Built strong mathematical, analytical, and logical problem-solving foundations",
-      ],
-      technologies: ["Mathematics", "Physics", "Chemistry", "Analytical Problem Solving"],
-    },
-  ],
   skills: {
-    develop: {
-      title: "FULL STACK & AI ENGINEERING",
-      description: "MERN Stack, FastAPI & Machine Learning Systems",
-      details:
-        "Building robust web applications with MERN Stack (MongoDB, Express, React, Node.js) and FastAPI, integrating RAG vector pipelines and predictive ML models.",
-      tools: [
-        "Python",
-        "SQL",
-        "React",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "FastAPI",
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Machine Learning",
-        "RAG Pipelines",
-        "Scikit-learn",
-        "Streamlit",
-        "Git/GitHub",
-      ],
-    },
-    design: {
-      title: "DATA ANALYTICS & CS FUNDAMENTALS",
-      description: "Data Structures, DBMS & Predictive Visualization",
-      details:
-        "Applying core computer science fundamentals in Data Structures, Algorithms, and DBMS, backed by analytical Python libraries and interactive visualization dashboards.",
-      tools: [
-        "Data Structures & Algorithms",
-        "DBMS",
-        "Pandas",
-        "NumPy",
-        "Matplotlib",
-        "Seaborn",
-        "Streamlit",
-        "Three.js",
-        "Postman",
-        "Problem-Solving",
-        "Team Collaboration",
-        "Adaptability",
-      ],
-    },
+    "AI and ML": [
+      "Python",
+      "Machine Learning",
+      "RAG Pipelines",
+      "Scikit-learn",
+    ],
+    Backend: ["FastAPI", "Node.js", "Express.js"],
+    Frontend: ["React", "JavaScript", "HTML", "CSS", "Streamlit"],
+    Data: ["MongoDB", "SQL", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+    Tools: ["Git/GitHub", "Postman"],
   },
-  projects: [
-    {
-      id: 1,
-      title: "Simha AI",
-      category: "Multi-Agent LLM Platform / Generative AI",
-      technologies: "LLaMA 3.3, FastAPI, React, MongoDB, RAG",
-      image: "/projects/simha-ai-1.jpg",
-      description:
-        "An AI-powered multi-agent assistant platform combining conversational intelligence, document understanding, and automated task workflows.",
-      capabilities: [
-        "Context-aware response generation powered by LLaMA 3.3",
-        "RAG-based PDF question answering with vector similarity retrieval",
-        "Real-time streaming and persistent chat memory",
-        "Intelligent task automation, calendar operations, and email drafting",
-        "OCR document analysis and multimodal input workflows",
-      ],
-      github: "https://github.com/Narasimhamanam/Simha-AI",
-      liveDemo: "https://simha-ai.vercel.app",
-      link: "https://simha-ai.vercel.app",
-    },
-    {
-      id: 2,
-      title: "ADAM-1 Enhanced",
-      category: "AI Research / Data Analysis Platform",
-      technologies: "React, FastAPI, PostgreSQL, pgvector, LLM Integration",
-      image: "/projects/adam1-research.jpg",
-      description:
-        "An AI-powered Alzheimer’s disease and microbiome research platform designed to support scientific data exploration, computational analysis, and research-oriented insights.",
-      capabilities: [
-        "Metagenomic gut-brain axis correlation visualization network",
-        "Neural biomarker distribution heatmaps and progression curves",
-        "3D brain hippocampus anatomical exploration viewport",
-        "pgvector similarity clustering for multi-cohort scientific datasets",
-      ],
-      github: "https://github.com/Narasimhamanam",
-      liveDemo: "",
-    },
-    {
-      id: 3,
-      title: "Smart Loan Approval Prediction System",
-      category: "Machine Learning / Predictive Analytics",
-      technologies: "Python, Scikit-learn, Pandas, Streamlit",
-      image: "/projects/smart-loan.jpg",
-      description:
-        "A machine-learning application that predicts loan approval outcomes using classification algorithms and financial risk factors.",
-      capabilities: [
-        "Loan approval prediction using supervised classification algorithms",
-        "Feature engineering and exploratory data analysis (credit score, income, DTI ratio)",
-        "Interactive applicant analytics visualization dashboard",
-        "Real-time risk assessment and probability waterfall attribution",
-      ],
-      github: "https://github.com/Narasimhamanam",
-      liveDemo: "",
-    },
-  ] as Project[],
 };
+export interface Project {
+  title: string;
+  repo: string;
+  image: string;
+  categories: ("Gen AI" | "Machine learning" | "Full stack")[];
+  problem: string;
+  features: [string, string, string];
+  stack: string[];
+  approach: string;
+  flow: string[];
+  built: string;
+  demo?: string;
+}
+export const projects: Project[] = [
+  {
+    title: "ADAM-1 Enhanced",
+    repo: "ADAM-project",
+    image: "adam",
+    categories: ["Machine learning", "Full stack"],
+    problem:
+      "Explore how gut microbiome data relates to Alzheimer’s disease across research cohorts.",
+    features: ["Cohort explorer", "Model validation", "Literature search"],
+    stack: ["React", "FastAPI", "PostgreSQL", "XGBoost"],
+    approach:
+      "Keep dataset provenance and evaluation results visible alongside model explanations. The platform is for research use only.",
+    flow: ["React workspace", "FastAPI", "Cohort data & models"],
+    built:
+      "I connected the dataset registry, model reports and literature retrieval in one research workspace.",
+    demo: "https://adam-enhanced-frontend.onrender.com/",
+  },
+  {
+    title: "Simha AI",
+    repo: "simha-ai",
+    image: "simha",
+    categories: ["Gen AI", "Full stack"],
+    problem:
+      "Ask questions about documents and manage everyday tasks in one conversation.",
+    features: ["Streaming chat", "PDF retrieval", "Calendar integration"],
+    stack: ["React", "FastAPI", "MongoDB", "RAG"],
+    approach:
+      "Route each request to a specialist agent and retrieve relevant document passages for questions about files.",
+    flow: ["Chat", "Agent router", "Retrieval & tools"],
+    built:
+      "I built the chat interface, connected the document pipeline and integrated Google Calendar.",
+    demo: "https://simha-ai-frontend-production.onrender.com/",
+  },
+  {
+    title: "AI Loan Risk System",
+    repo: "AI-Loan-Risk-System",
+    image: "loan",
+    categories: ["Machine learning"],
+    problem:
+      "Explore how income and credit history affect a simulated loan decision.",
+    features: ["Applicant inputs", "Rule-based outcomes", "Simulated gauge"],
+    stack: ["Python", "Streamlit", "Plotly"],
+    approach:
+      "The dashboard uses thresholds and random percentages within bands. These are illustrative values. A separate Flask API contains the model inference path.",
+    flow: ["Applicant inputs", "Risk rules", "Plotly gauge"],
+    built:
+      "I built the interactive dashboard and a separate endpoint for model predictions.",
+  },
+  {
+    title: "ResumePilot",
+    repo: "ResumePilot",
+    image: "resume",
+    categories: ["Gen AI", "Full stack"],
+    problem: "Find gaps between a résumé and a specific job description.",
+    features: ["Résumé parsing", "Job matching", "Tailored applications"],
+    stack: ["TypeScript", "React", "Express"],
+    approach:
+      "Parse the résumé and job listing separately so the matching step can compare structured inputs.",
+    flow: ["React editor", "Express API", "AI analysis"],
+    built:
+      "I connected the résumé editor to parsing, matching and application tailoring endpoints.",
+  },
+  {
+    title: "DSA Master",
+    repo: "DsaMaster",
+    image: "dsa",
+    categories: ["Full stack"],
+    problem:
+      "Organize algorithm practice and revisit problems that need more work.",
+    features: ["Topic roadmaps", "Revision queue", "Contest rooms"],
+    stack: ["React", "Express", "MongoDB"],
+    approach:
+      "Group practice by topic and bring progress, revisions and contests into the same learning dashboard.",
+    flow: ["Practice UI", "Node.js API", "MongoDB"],
+    built:
+      "I built the roadmap and revision views and connected contest rooms to real-time updates.",
+  },
+  {
+    title: "CineSnap Pro",
+    repo: "cinesnap-pro",
+    image: "cine",
+    categories: ["Full stack"],
+    problem:
+      "Choose a movie, showtime and seats without losing track of the booking.",
+    features: ["Show selection", "Seat selection", "Ticket history"],
+    stack: ["React", "Express", "MongoDB"],
+    approach:
+      "Separate show selection from seat selection and keep completed bookings accessible through the user account.",
+    flow: ["Booking UI", "Express routes", "MongoDB"],
+    built:
+      "I implemented the booking flow, ticket view and administrative screens for movies and shows.",
+  },
+];

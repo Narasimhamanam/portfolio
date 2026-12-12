@@ -1,32 +1,510 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Menu, X, Copy, Check, Code2, Layers3, BrainCircuit, Mail } from 'lucide-react';
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
-import { config } from '../config';
-const projects=[
- {title:'Simha AI',category:'GENERATIVE AI · FULL STACK',theme:'simha',image:'/projects/simha-ai-1.jpg',tagline:'Intelligence, working together.',description:'A multi-agent assistant bringing conversations, document understanding and everyday workflows into one place.',tags:['React','FastAPI','LLaMA','RAG'],source:'https://github.com/Narasimhamanam/Simha-AI',demo:'https://simha-ai.vercel.app',problem:'Useful information is spread across documents and tools. Moving between them interrupts the work itself.',approach:'A conversational interface connects language models, document retrieval and task-specific workflows. Streaming responses make the interaction easier to follow.',contribution:'Full-stack development, document retrieval and assistant workflow integration.'},
- {title:'ADAM-1 Enhanced',category:'RESEARCH · MACHINE LEARNING',theme:'adam',image:'/projects/adam1-research.jpg',tagline:'Making complex data clearer.',description:'A research platform for exploring Alzheimer’s disease and microbiome data through computational analysis.',tags:['Python','FastAPI','PostgreSQL','React'],source:'https://github.com/Narasimhamanam/ADAM-project',demo:'https://adam-enhanced-frontend.onrender.com',problem:'Clinical and microbiome datasets need consistent preparation and clear exploration before meaningful research comparisons can be made.',approach:'A research-focused application brings dataset exploration, ingestion and computational analysis into a single workflow.',contribution:'Research platform engineering, data workflows and frontend/backend integration.'},
- {title:'Smart Loan Prediction',category:'PREDICTIVE ANALYTICS',theme:'loan',image:'/projects/smart-loan.jpg',tagline:'From data to a decision.',description:'An interactive machine-learning project exploring loan approval predictions and applicant risk factors.',tags:['Python','XGBoost','Pandas','Streamlit'],source:'https://github.com/Narasimhamanam/AI-Loan-Risk-System',demo:'',problem:'Understanding how applicant information relates to a loan prediction is easier with an interactive interface than a standalone notebook.',approach:'A classification workflow combines data preparation, model evaluation and a Streamlit interface for exploring predictions.',contribution:'Data preparation, machine-learning modelling and interactive application development.'}
-];
-type Project=typeof projects[number];
-const capabilities=[{icon:Code2,title:'Thoughtful interfaces',text:'Responsive experiences with considered interactions and a clear purpose.',tools:'React / TypeScript / Three.js'},{icon:BrainCircuit,title:'Useful intelligence',text:'Language models, retrieval and machine learning connected to real problems.',tools:'Python / RAG / LLMs'},{icon:Layers3,title:'Systems that connect',text:'APIs and data workflows that bring the whole application together.',tools:'FastAPI / PostgreSQL / MongoDB'}];
-export default function Portfolio({workFirst=false}:{workFirst?:boolean}){
- const root=useRef<HTMLDivElement>(null),dialog=useRef<HTMLDialogElement>(null),copyTimer=useRef<ReturnType<typeof setTimeout>>();
- const [menu,setMenu]=useState(false),[active,setActive]=useState('home'),[copied,setCopied]=useState(false),[copyError,setCopyError]=useState(false),[selected,setSelected]=useState<Project|null>(null);
- useEffect(()=>()=>clearTimeout(copyTimer.current),[]);
- useEffect(()=>{const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-20% 0px -55% 0px'});root.current?.querySelectorAll('section[id]').forEach(el=>io.observe(el));const esc=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false)};document.addEventListener('keydown',esc);if(workFirst)requestAnimationFrame(()=>document.getElementById('work')?.scrollIntoView());return()=>{io.disconnect();document.removeEventListener('keydown',esc)}},[workFirst]);
- useEffect(()=>{const el=dialog.current;if(!selected||!el)return;el.showModal();const prior=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=prior;if(el.open)el.close()}},[selected]);
- async function copyEmail(){try{await navigator.clipboard.writeText(config.contact.email);setCopied(true);setCopyError(false);clearTimeout(copyTimer.current);copyTimer.current=setTimeout(()=>setCopied(false),2500)}catch{setCopyError(true)}}
- return <div className="studio" ref={root}>
- <a className="skip-link" href="#main">Skip to content</a>
- <header className="nav-wrap"><nav className="glass site-nav" aria-label="Main navigation"><a className="wordmark" href="#home" aria-label="Narasimha Manam home">n<span>m.</span></a><div className="desktop-links">{[['work','Work'],['about','About'],['experience','Journey']].map(([id,label])=><a href={`#${id}`} key={id} className={active===id?'active':''}>{label}</a>)}</div><a className="nav-contact" href="#contact">Let’s talk <ArrowUpRight size={15}/></a><button className="menu-toggle icon-button" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} aria-controls="mobile-nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></nav>{menu&&<div className="glass mobile-nav" id="mobile-nav">{[['work','Selected work'],['about','About me'],['experience','My journey'],['contact','Get in touch']].map(([id,label])=><a href={`#${id}`} key={id} onClick={()=>setMenu(false)}>{label}<ArrowUpRight size={18}/></a>)}</div>}</header>
- <main id="main"><section className="hero section-shell" id="home"><div className="hero-copy"><p className="eyebrow"><i className="status-dot"/> FULL-STACK DEVELOPER & AI ENGINEER</p><p className="intern-badge"><i className="status-dot"/> Software Engineer Intern (Paid) @ Medivera Technologies Pvt Ltd</p><h1>Thoughtful code.<br/>Intelligent <span className="serif">experiences.</span></h1><p className="hero-description">I’m Narasimha Manam. I turn complex ideas into useful digital products — with a little curiosity and a lot of care.</p><div className="hero-actions"><a className="button button-dark" href="#work">Explore my work <ArrowUpRight size={18}/></a><a className="button button-glass" href={config.developer.resumeUrl} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={16}/></a></div><div className="hero-signature"><span/><p>BASED IN GUNTUR, INDIA<br/><strong>Building for the world.</strong></p></div></div>
- <div className="hero-art"><div className="art-orbit"/><div className="glass portrait-stage"><div className="hero-portrait"><img src="/portrait.jpeg" alt="Narasimha Manam"/><span>Always curious.<br/>Always building.</span></div></div><div className="glass floating-note note-ai"><span className="note-icon"><BrainCircuit size={20}/></span><span>Intelligence<br/><strong>with intention.</strong></span></div><div className="glass floating-note note-code"><Code2 size={18}/><span>Built with curiosity.</span><i className="status-dot"/></div><span className="art-caption">DESIGN MEETS ENGINEERING</span></div><div className="hero-bottom"><a href="#work"><span className="scroll-circle"><ArrowDown size={16}/></span>SCROLL TO DISCOVER</a><span>SELECTED WORK & PERSONAL EXPLORATIONS</span></div></section>
- <div className="craft-strip"><div className="section-shell"><span>MY EVERYDAY TOOLKIT</span><div>React <i/> Python <i/> FastAPI <i/> PostgreSQL <i/> Three.js</div></div></div>
- <section className="section-shell work-section" id="work"><div className="section-heading" data-reveal><div><p className="eyebrow">01 — SELECTED WORK</p><h2>Ideas made <span className="serif">real.</span></h2></div><p>A few things I’ve built.<br/>Each one, a different problem to solve.</p></div><div className="project-list">{projects.map((p,i)=><article className={`project-card ${p.theme}`} key={p.title} data-reveal><button className="project-visual" onClick={()=>setSelected(p)} aria-label={`Read ${p.title} case study`}><div className="visual-topline"><span>{p.category}</span><span>0{i+1} / 03</span></div><div className="project-browser"><div className="browser-bar"><i/><i/><i/><span>{p.title}</span></div><img src={p.image} alt={`${p.title} project preview`} loading="lazy" width="1200" height="700"/></div><span className="glass visual-open"><ArrowUpRight size={22}/></span></button><div className="project-copy"><span className="eyebrow">0{i+1} / FEATURED PROJECT</span><h3>{p.title}</h3><p className="project-tagline">{p.tagline}</p><p>{p.description}</p><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><button className="text-link" onClick={()=>setSelected(p)}>Explore the project <ArrowUpRight size={17}/></button></div></article>)}</div><a className="github-more" href={config.contact.github} target="_blank" rel="noreferrer">More experiments, open source & work in progress <span>On GitHub <ArrowUpRight size={16}/></span></a></section>
- <section className="about-section" id="about"><div className="section-shell"><div className="about-grid"><div className="portrait-composition" data-reveal><div className="glass portrait-frame"><img src="/portrait.jpeg" alt="Portrait of Narasimha Manam" width="600" height="750" loading="lazy"/><span className="glass portrait-label"><i className="status-dot"/> THE PERSON BEHIND THE PIXELS</span></div><span className="portrait-caption">NARASIMHA MANAM / ENGINEER & EXPLORER</span></div><div className="about-copy" data-reveal><p className="eyebrow">02 — A LITTLE ABOUT ME</p><h2>Curiosity is<br/>my <span className="serif">constant.</span></h2><p>I’m a computer science undergraduate who enjoys the space where thoughtful design meets meaningful engineering.</p><p>From building AI assistants to exploring research data, I like taking an idea apart, understanding how it works, and turning it into something people can use.</p><div className="about-facts"><div><strong>9.41<span>/10</span></strong><span>Academic CGPA</span></div><div><strong>2027</strong><span>Expected graduation</span></div><div><strong>CSE</strong><span>R.V.R. & J.C.</span></div></div><a className="text-link" href={config.developer.resumeUrl} target="_blank" rel="noreferrer">A closer look at my résumé <ArrowUpRight size={17}/></a></div></div><div className="capability-grid">{capabilities.map(({icon:Icon,title,text,tools})=><article className="glass capability" key={title} data-reveal><span className="capability-icon"><Icon size={23}/></span><h3>{title}</h3><p>{text}</p><span>{tools}</span></article>)}</div></div></section>
- <section className="section-shell journey-section" id="experience"><div className="section-heading" data-reveal><div><p className="eyebrow">03 — THE JOURNEY SO FAR</p><h2>Learning. Building.<br/><span className="serif">Becoming.</span></h2></div><p>Every experience adds<br/>a different perspective.</p></div><div className="journey-list">{config.experiences.slice(0,4).map((e,i)=><article className="journey-row" key={e.position} data-reveal><span className="journey-index">0{i+1}</span><span className="journey-period">{e.period}</span><div><h3>{e.position}</h3><p>{e.company}</p><p className="journey-description">{e.description}</p></div><span className="journey-location">{e.location}</span></article>)}</div></section>
- <section className="contact-section" id="contact"><div className="section-shell"><div className="contact-orb" aria-hidden="true"/><p className="eyebrow" data-reveal>04 — WHAT’S NEXT?</p><h2 data-reveal>Something great<br/>starts with <span className="serif">hello.</span></h2><p className="contact-description" data-reveal>Have an interesting idea, an opportunity, or just a question?<br/>I’d love to hear from you.</p><div className="contact-actions" data-reveal><a className="button button-dark" href={`mailto:${config.contact.email}`}>Say hello <ArrowUpRight size={18}/></a><button className="button button-glass" onClick={copyEmail}>{copied?<Check size={16}/>:<Copy size={16}/>} {copied?'Email copied':'Copy email'}</button></div><p className="copy-status" role="status">{copyError?`You can copy my email here: ${config.contact.email}`:copied?'Email address copied to your clipboard.':''}</p><a className="email-address" href={`mailto:${config.contact.email}`}>{config.contact.email}</a></div></section></main>
- <footer className="section-shell footer"><a className="footer-brand" href="#home">Narasimha Manam<span>CRAFTED WITH CARE. BUILT WITH CURIOSITY.</span></a><div className="footer-social"><a href={config.contact.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub size={19}/></a><a href={config.contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn size={19}/></a><a href={`mailto:${config.contact.email}`} aria-label="Email"><Mail size={19}/></a></div><a className="back-top" href="#home">Back to top ↑</a></footer>
- <dialog ref={dialog} className="case-dialog" aria-label={selected?`${selected.title} case study`:'Project case study'} onClose={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}}>{selected&&<div className="case-content"><button className="case-close icon-button" aria-label="Close project" onClick={()=>setSelected(null)} autoFocus><X/></button><p className="eyebrow">{selected.category}</p><h2>{selected.title}</h2><p className="case-intro">{selected.description}</p><img className="case-image" src={selected.image} alt={`${selected.title} preview`}/><div className="case-grid"><div><h3>The problem</h3><p>{selected.problem}</p><h3>The approach</h3><p>{selected.approach}</p></div><div><h3>My contribution</h3><p>{selected.contribution}</p><h3>Built with</h3><div className="tags">{selected.tags.map(t=><span key={t}>{t}</span>)}</div></div></div><div className="case-actions"><a className="button button-dark" href={selected.source} target="_blank" rel="noreferrer"><FaGithub size={17}/> View source <ArrowUpRight size={16}/></a>{selected.demo&&<a className="button button-glass" href={selected.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16}/></a>}</div></div>}</dialog>
- </div>
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import { animate } from "motion/mini";
+import { useLayoutEffect, useSyncExternalStore } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import {
+  Home,
+  Layers,
+  Briefcase,
+  Code2,
+  GraduationCap,
+  Mail,
+  ArrowUpRight,
+  ArrowDown,
+  Download,
+  MapPin,
+  Check,
+  Copy,
+  X,
+  ArrowRight,
+  Pause,
+  Play,
+} from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { config, projects, type Project } from "../config";
+const preference = matchMedia("(prefers-reduced-motion: reduce)");
+function subscribe(update: () => void) {
+  preference.addEventListener("change", update);
+  return () => preference.removeEventListener("change", update);
+}
+function useReducedMotion() {
+  return useSyncExternalStore(subscribe, () => preference.matches);
+}
+
+const { developer, contact } = config;
+const sections = [
+  ["Home", Home],
+  ["Projects", Layers],
+  ["Experience", Briefcase],
+  ["Skills", Code2],
+  ["Education", GraduationCap],
+  ["Contact", Mail],
+] as const;
+const filters = ["All", "Gen AI", "Machine learning", "Full stack"] as const;
+function Social() {
+  return (
+    <>
+      <a className="btn round" aria-label="GitHub" href={contact.github}>
+        <FaGithub />
+      </a>
+      <a className="btn round" aria-label="LinkedIn" href={contact.linkedin}>
+        <FaLinkedinIn />
+      </a>
+    </>
+  );
+}
+function Resume() {
+  return (
+    <a className="btn" href={developer.resumeUrl} download>
+      <Download />
+      Download resume
+    </a>
+  );
+}
+function Links({ p }: { p: Project }) {
+  return (
+    <div className="links">
+      {p.demo && (
+        <a href={p.demo}>
+          Live demo <ArrowUpRight />
+        </a>
+      )}
+      <a href={contact.github + "/" + p.repo}>
+        <FaGithub />
+        Code
+      </a>
+    </div>
+  );
+}
+function pointer(e: MouseEvent, click = false) {
+  const t = e.target as Element;
+  const button = t.closest<HTMLElement>(".btn, .filters button");
+  const el = button || t.closest<HTMLElement>("article");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect(),
+    x = e.clientX - r.left,
+    y = e.clientY - r.top;
+  if (click && button) {
+    const ripple = document.createElement("i");
+    ripple.className = "ripple";
+    ripple.style.left = x + "px";
+    ripple.style.top = y + "px";
+    button.append(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  } else if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    el.style.setProperty("--x", x + "px");
+    el.style.setProperty("--y", y + "px");
+    if (button)
+      button.style.translate =
+        (x - r.width / 2) * 0.05 + "px " + (y - r.height / 2) * 0.11 + "px";
+  }
+}
+export default function Portfolio({
+  workFirst = false,
+}: {
+  workFirst?: boolean;
+}) {
+  const [active, setActive] = useState("home"),
+    [filter, setFilter] = useState<(typeof filters)[number]>("All"),
+    [selected, select] = useState<Project | null>(null),
+    [copy, setCopy] = useState("Copy"),
+    [paused, pause] = useState(false);
+  const previous = useRef<HTMLElement | null>(null);
+  const reduced = useReducedMotion(),
+    dialog = useRef<HTMLDialogElement>(null),
+    progress = useRef<HTMLDivElement>(null),
+    timer = useRef<number>();
+  useLayoutEffect(() => {
+    const lens = document.querySelector<HTMLElement>(".lens");
+    const current = lens?.parentElement;
+    if (!current || !lens) return;
+    if (previous.current && !reduced) {
+      const dx = previous.current.offsetLeft - current.offsetLeft;
+      const ratio = previous.current.offsetWidth / current.offsetWidth;
+      const start =
+        dx + (previous.current.offsetWidth - current.offsetWidth) / 2;
+      const stretch = Math.min(1.6, 1 + Math.abs(dx) / 350);
+      const animation = animate(
+        lens,
+        {
+          transform: [
+            "translateX(" + start + "px) scaleX(" + ratio + ")",
+            "translateX(" + start * 0.42 + "px) scaleX(" + stretch + ")",
+            "translateX(0px) scaleX(1)",
+          ],
+        },
+        { duration: 0.42, ease: "easeOut" },
+      );
+      previous.current = current;
+      return () => animation.stop();
+    }
+    previous.current = current;
+  }, [active, reduced]);
+  useEffect(() => {
+    const lenis = reduced ? null : new Lenis({ autoRaf: true, duration: 0.95 });
+    let target = "",
+      timeout = 0;
+    const spy = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (progress.current)
+        progress.current.style.transform =
+          "scaleX(" + Math.min(1, scrollY / Math.max(max, 1)) + ")";
+      const id =
+        scrollY >= max - 2
+          ? "contact"
+          : Array.from(document.querySelectorAll("section[id]"))
+              .reverse()
+              .find((s) => s.getBoundingClientRect().top <= innerHeight * 0.34)
+              ?.id || "home";
+      setActive(id);
+      if (
+        !target &&
+        location.hash !== "#" + id &&
+        (scrollY > 0 || location.hash)
+      )
+        history.replaceState(null, "", "#" + id);
+    };
+    function go(id: string, instant = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      target = id;
+      clearTimeout(timeout);
+      const done = () => {
+        target = "";
+        spy();
+      };
+      if (lenis && !instant) {
+        lenis.scrollTo(id === "home" ? 0 : el, {
+          offset: id === "home" ? 0 : -90,
+          onComplete: done,
+        });
+        timeout = window.setTimeout(done, 1350);
+      } else {
+        lenis?.scrollTo(id === "home" ? 0 : el, {
+          immediate: true,
+          offset: id === "home" ? 0 : -90,
+        });
+        if (!lenis) scrollTo(0, id === "home" ? 0 : el.offsetTop - 90);
+        done();
+      }
+    }
+    function restore() {
+      go(location.hash.slice(1) || (workFirst ? "projects" : "home"), true);
+    }
+    function navigate(e: globalThis.MouseEvent) {
+      const a = (e.target as Element).closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (a.hash !== location.hash) history.pushState(null, "", a.hash);
+      go(a.hash.slice(1));
+    }
+    function visibility() {
+      document.body.classList.toggle("hidden", document.hidden);
+    }
+    history.scrollRestoration = "manual";
+    const frame = requestAnimationFrame(restore);
+    window.addEventListener("scroll", spy);
+    window.addEventListener("popstate", restore);
+    document.addEventListener("click", navigate);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      lenis?.destroy();
+      window.removeEventListener("scroll", spy);
+      window.removeEventListener("popstate", restore);
+      document.removeEventListener("click", navigate);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, [workFirst, reduced]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopy("Copied");
+    } catch {
+      setCopy("Select email to copy");
+    }
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopy("Copy"), 2500);
+  }
+  function details(p: Project | null) {
+    const change = () => {
+      if (!p) dialog.current?.close();
+      flushSync(() => select(p));
+      if (p) {
+        dialog.current?.showModal();
+        if (dialog.current) dialog.current.scrollTop = 0;
+      }
+    };
+    if (!reduced && document.startViewTransition)
+      document.startViewTransition(change).ready.catch((err: unknown) => {
+        // Escape may supersede the opening transition before the first paint.
+        if (!(err instanceof DOMException && err.name === "AbortError"))
+          throw err;
+      });
+    else change();
+  }
+  return (
+    <div
+      className={paused ? "paused" : ""}
+      onMouseMove={(e) => pointer(e)}
+      onClickCapture={(e) => pointer(e, true)}
+      onMouseOut={(e) => {
+        const b = (e.target as Element).closest<HTMLElement>(
+          ".btn,.filters button",
+        );
+        if (b) b.style.translate = "";
+      }}
+    >
+      <div className="sky" aria-hidden="true" />
+      <div className="progress" ref={progress} />
+      <header>
+        <a className="logo" href="#home" aria-label="Narasimha Manam home">
+          nm<span>.</span>
+        </a>
+        <nav className="glass" aria-label="Sections">
+          {sections.map(([name, Icon]) => {
+            const id = name.toLowerCase(),
+              current = id === active;
+            return (
+              <a
+                key={id}
+                href={"#" + id}
+                aria-label={name}
+                aria-current={current ? "location" : undefined}
+              >
+                {current && <i className="lens" />}
+                <Icon />
+                <span>{name}</span>
+              </a>
+            );
+          })}
+        </nav>
+        {!reduced && (
+          <button
+            className="btn round"
+            title={paused ? "Resume aurora" : "Pause aurora"}
+            aria-label="Pause aurora"
+            aria-pressed={paused}
+            onClick={() => pause(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+        )}
+      </header>
+      <main>
+        <section id="home">
+          <div className="intro">
+            <div className="badge">
+              <i />
+              Software Engineering Intern at Medivera Technologies
+            </div>
+            <h1>
+              Narasimha <br />
+              <span>Manam</span>
+            </h1>
+            <strong>{developer.title}</strong>
+            <p>
+              I build full-stack applications and AI tools for research,
+              document search and everyday work.
+            </p>
+            <div className="actions">
+              <a className="btn primary" href="#projects">
+                View projects <ArrowDown />
+              </a>
+              <Resume />
+              <Social />
+            </div>
+          </div>
+          <div className="portrait glass">
+            <img
+              src="/portrait.webp"
+              alt="Narasimha Manam"
+              fetchPriority="high"
+            />
+            <div className="location glass">
+              <MapPin />
+              Guntur, India
+            </div>
+            <div className="symbol glass">
+              <Code2 />
+            </div>
+          </div>
+        </section>
+        <section id="projects">
+          <div className="row">
+            <h2>Selected projects</h2>
+            <div className="filters">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  aria-pressed={filter === f}
+                  onClick={() => setFilter(f)}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid">
+            {projects
+              .filter((p) => filter === "All" || p.categories.includes(filter))
+              .map((p) => (
+                <article
+                  className={
+                    "glass " + (projects.indexOf(p) < 2 ? "feature" : "")
+                  }
+                  key={p.repo}
+                  onClick={(e) => {
+                    if (!(e.target as Element).closest("a")) details(p);
+                  }}
+                >
+                  <img
+                    loading="lazy"
+                    src={"/projects/" + p.image + ".webp"}
+                    alt={p.title + " interface"}
+                    style={{
+                      viewTransitionName: selected === p ? "none" : p.image,
+                    }}
+                  />
+                  <div className="body">
+                    <h3>
+                      <button aria-haspopup="dialog">
+                        {p.title}
+                        <ArrowUpRight />
+                      </button>
+                    </h3>
+                    <p>{p.problem}</p>
+                    <ul>
+                      {p.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    <div className="chips">
+                      {p.stack.map((s) => (
+                        <span key={s}>{s}</span>
+                      ))}
+                    </div>
+                    <Links p={p} />
+                  </div>
+                </article>
+              ))}
+          </div>
+        </section>
+        <section id="experience">
+          <h2>Experience</h2>
+          {config.internships.map((job) => (
+            <div className="job" key={job.company}>
+              <small>{job.period}</small>
+              <div>
+                <h3>{job.role}</h3>
+                <b>{job.company}</b>
+                <p>{job.description}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+        <section id="skills">
+          <h2>Skills</h2>
+          {Object.entries(config.skills).map(([group, list]) => (
+            <div key={group} className="skill">
+              <h3>{group}</h3>
+              <div className="chips">
+                {list.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+        <section id="education">
+          <h2>Education</h2>
+          <div className="schools">
+            {config.education.map((e) => (
+              <div className="glass" key={e.degree}>
+                <small>{e.period}</small>
+                <h3>{e.degree}</h3>
+                <p>{e.institution}</p>
+                <b>{e.grade}</b>
+              </div>
+            ))}
+          </div>
+          <h3>Certifications</h3>
+          {config.certifications.map((c) => (
+            <div className="skill" key={c.title}>
+              {c.title}
+              <b>{c.issuer}</b>
+            </div>
+          ))}
+        </section>
+        <section id="contact">
+          <h2>Get in touch</h2>
+          <div className="actions">
+            <a href={"mailto:" + contact.email}>{contact.email}</a>
+            <button className="btn" aria-live="polite" onClick={copyEmail}>
+              <span className="copy-icon" key={copy}>
+                {copy === "Copied" ? <Check /> : <Copy />}
+              </span>
+              {copy}
+            </button>
+          </div>
+          <div className="actions">
+            <Social />
+            <Resume />
+          </div>
+        </section>
+      </main>
+      <dialog
+        data-lenis-prevent
+        ref={dialog}
+        aria-labelledby="detail"
+        onCancel={(e) => {
+          e.preventDefault();
+          details(null);
+        }}
+        onClick={(e) => {
+          if (e.target === dialog.current) details(null);
+        }}
+      >
+        {selected && (
+          <div className="body">
+            <button
+              className="btn round close"
+              aria-label="Close project"
+              onClick={() => details(null)}
+            >
+              <X />
+            </button>
+            <h2 id="detail">{selected.title}</h2>
+            <img
+              style={{ viewTransitionName: selected.image }}
+              src={"/projects/" + selected.image + ".webp"}
+              alt={selected.title + " interface"}
+            />
+            <h3>Problem</h3>
+            <p>{selected.problem}</p>
+            <h3>Approach</h3>
+            <p>{selected.approach}</p>
+            <h3>Architecture</h3>
+            <div className="flow">
+              {selected.flow.map((step, i) => (
+                <span key={step}>
+                  {i > 0 && <ArrowRight />}
+                  {step}
+                </span>
+              ))}
+            </div>
+            <h3>What I built</h3>
+            <p>{selected.built}</p>
+            <Links p={selected} />
+          </div>
+        )}
+      </dialog>
+    </div>
+  );
 }
