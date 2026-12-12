@@ -1,5 +1,5 @@
 {
-  "name": "narasimha-manam-portfolio-3d",
+  "name": "narasimha-manam-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -10,24 +10,12 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@react-three/cannon": "^6.6.0",
-    "@react-three/drei": "^9.120.4",
-    "@react-three/fiber": "^8.17.10",
-    "@react-three/postprocessing": "^2.16.3",
-    "@react-three/rapier": "^1.5.0",
-    "@types/three": "^0.168.0",
-    "chess.js": "^1.4.0",
-    "gsap": "^3.12.7",
     "lenis": "^1.3.15",
     "lucide-react": "^1.16.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-fast-marquee": "^1.6.5",
     "react-icons": "^5.3.0",
-    "react-router-dom": "^7.12.0",
-    "stockfish.js": "^10.0.2",
-    "three": "^0.168.0",
-    "three-stdlib": "^2.33.0"
+    "react-router-dom": "^7.12.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
