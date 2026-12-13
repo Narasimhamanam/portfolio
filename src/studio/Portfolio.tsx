@@ -1,3 +1,4 @@
+import { ParticlePortrait } from "./ParticlePortrait";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { animate } from "motion/mini";
@@ -426,9 +427,7 @@ export default function Portfolio({
           </div>
         </section>
         <section tabIndex={-1} id="about">
-          <div className="portrait glass">
-            <img src="/portrait.webp" loading="lazy" alt={developer.fullName} />
-          </div>
+          <ParticlePortrait still={reduced || paused} />
           <div>
             <small>02 / About me</small>
             <h2>{developer.headline}</h2>

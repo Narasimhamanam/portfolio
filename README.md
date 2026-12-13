@@ -38,3 +38,7 @@ With the preview running, audit the mobile build in a second terminal using `npx
 - The one-page PDF in `public/Narasimha-Manam-Resume.pdf` was compiled from portfolio details. Replace it at the same path when updating the résumé.
 - The styling and responsive dock live in `src/studio`. The aurora pauses in background tabs and honors reduced motion. Native view transitions enhance project details on supported browsers.
 - Vercel serves `dist` with the SPA rewrite in `vercel.json`. The legacy /myworks URL opens Projects. Unknown routes, including /play, redirect home. Review the feature branch before merging to main.
+
+## Portrait sequence
+
+The About section samples the local transparent WebP to position the particles. Scrolling moves them from a cloud into the photo silhouette and then into a circular light structure. Scrolling back restores the portrait. Pausing motion or enabling reduced motion shows the ordinary image. Use a transparent 4:5 crop for future replacements.

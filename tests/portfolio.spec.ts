@@ -115,3 +115,35 @@ test("without WebGL, content and fallback remain available", async ({
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("article")).toHaveCount(6);
 });
+test("portrait forms, dissolves into an undistorted core and reverses", async ({
+  page,
+}) => {
+  await page.goto("/#about");
+  const image = page.locator(".portrait img");
+  const track = page.locator(".portrait-track");
+  const scrollToStage = async (top: number) => {
+    await track.evaluate(
+      (el, y) => window.scrollBy(0, el.getBoundingClientRect().top - y),
+      top,
+    );
+  };
+  await scrollToStage(100);
+  await expect(image).toHaveCSS("clip-path", "inset(0px 0px 0%)");
+  await scrollToStage(-350);
+  await expect(image).toHaveCSS("clip-path", "inset(0px 0px 100%)");
+  const stats = await page
+    .locator(".portrait canvas")
+    .evaluate((node: HTMLCanvasElement) => {
+      const { width, height } = node;
+      return [
+        Math.abs(width * 1.25 - height) <= 0.5,
+        node.getContext("2d")!.getImageData(width / 2, height / 2, 1, 1)
+          .data[3] > 0,
+      ];
+    });
+  expect(stats).toEqual([true, true]);
+  await scrollToStage(100);
+  await expect(image).toHaveCSS("clip-path", "inset(0px 0px 0%)");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(image).toHaveCSS("clip-path", "none");
+});

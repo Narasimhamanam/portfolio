@@ -575,20 +575,56 @@ b {
 }
 #about {
   display: grid;
-  grid-template-columns: 35% 1fr;
-  align-items: center;
+  grid-template-columns: 38% 1fr;
+  align-items: start;
   gap: 8%;
 }
+.portrait-track {
+  min-height: calc(min(41.8vw, 627px, 66svh) + 55svh);
+}
+.portrait-track.static {
+  min-height: 0;
+}
 .portrait {
-  padding: 10px;
-  transform: rotate(-3deg);
+  position: sticky;
+  top: max(96px, 16svh);
+  width: min(100%, 52.8svh);
+  margin: auto;
+  aspect-ratio: 4/5;
+  isolation: isolate;
+}
+.portrait:before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #3576a23d, transparent 69%);
+}
+.portrait img,
+.portrait canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 .portrait img {
-  display: block;
-  width: 100%;
-  border-radius: 18px;
-  aspect-ratio: 760/1051;
-  object-fit: cover;
+  mask-image: linear-gradient(
+    black calc(var(--edge, 100%) - 19%),
+    transparent var(--edge, 100%)
+  );
+}
+.portrait canvas {
+  pointer-events: none;
+}
+#about > div + div {
+  position: sticky;
+  top: 110px;
+}
+@media (max-height: 720px) {
+  #about > div + div {
+    position: static;
+  }
 }
 #about p {
   margin: 24px 0 30px;
@@ -809,9 +845,14 @@ dialog h3 {
   #about {
     gap: 38px;
   }
+  .portrait-track {
+    min-height: calc(min(110vw, 375px, 66svh) + 49svh);
+  }
   .portrait {
     max-width: 300px;
-    margin: auto;
+  }
+  #about > div + div {
+    position: static;
   }
   section + section {
     padding: 46px 0 64px;
