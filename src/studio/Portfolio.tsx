@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { animate } from "motion/mini";
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import { Prism } from "./Prism";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import {
@@ -9,6 +10,7 @@ import {
   Layers,
   Briefcase,
   Code2,
+  UserRound,
   GraduationCap,
   Mail,
   ArrowUpRight,
@@ -34,9 +36,11 @@ function useReducedMotion() {
 }
 
 const { developer, contact } = config;
+const now = config.internships[0];
 const sections = [
   ["Home", Home],
   ["Projects", Layers],
+  ["About", UserRound],
   ["Experience", Briefcase],
   ["Skills", Code2],
   ["Education", GraduationCap],
@@ -200,6 +204,7 @@ export default function Portfolio({
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       if (a.hash !== location.hash) history.pushState(null, "", a.hash);
+      document.getElementById(a.hash.slice(1))?.focus({ preventScroll: true });
       go(a.hash.slice(1));
     }
     function visibility() {
@@ -261,11 +266,19 @@ export default function Portfolio({
         if (b) b.style.translate = "";
       }}
     >
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
       <div className="sky" aria-hidden="true" />
       <div className="progress" ref={progress} />
       <header>
-        <a className="logo" href="#home" aria-label="Narasimha Manam home">
-          nm<span>.</span>
+        <a
+          className="logo"
+          href="#home"
+          aria-label={developer.fullName + " home"}
+        >
+          {developer.monogram}
+          <span>Refraction</span>
         </a>
         <nav className="glass" aria-label="Sections">
           {sections.map(([name, Icon]) => {
@@ -285,28 +298,36 @@ export default function Portfolio({
             );
           })}
         </nav>
-        {!reduced && (
-          <button
-            className="btn round"
-            title={paused ? "Resume aurora" : "Pause aurora"}
-            aria-label="Pause aurora"
-            aria-pressed={paused}
-            onClick={() => pause(!paused)}
-          >
-            {paused ? <Play /> : <Pause />}
-          </button>
-        )}
+        <div className="utilities">
+          <Social />
+          {!reduced && (
+            <button
+              className="btn round"
+              title={paused ? "Resume aurora" : "Pause aurora"}
+              aria-label="Pause aurora"
+              aria-pressed={paused}
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          )}
+        </div>
       </header>
       <main>
-        <section id="home">
+        <section tabIndex={-1} id="home">
           <div className="intro">
             <div className="badge">
               <i />
-              Software Engineering Intern at Medivera Technologies
+              <span>
+                {now.role} at {now.company}
+              </span>
             </div>
             <h1>
-              Narasimha <br />
-              <span>Manam</span>
+              {developer.name} <br />
+              <span>
+                {developer.fullName.slice(developer.name.length).trim()}
+              </span>
+              <em>.</em>
             </h1>
             <strong>{developer.title}</strong>
             <p>
@@ -318,27 +339,25 @@ export default function Portfolio({
                 View projects <ArrowDown />
               </a>
               <Resume />
-              <Social />
             </div>
           </div>
-          <div className="portrait glass">
-            <img
-              src="/portrait.webp"
-              alt="Narasimha Manam"
-              fetchPriority="high"
-            />
-            <div className="location glass">
+          <Prism still={!!reduced || paused || !!selected} />
+          <div className="coordinates">
+            <span>
               <MapPin />
-              Guntur, India
-            </div>
-            <div className="symbol glass">
-              <Code2 />
-            </div>
+              {developer.location}
+            </span>
+            <a href="#projects">
+              Scroll to explore <ArrowDown />
+            </a>
           </div>
         </section>
-        <section id="projects">
+        <section tabIndex={-1} id="projects">
           <div className="row">
-            <h2>Selected projects</h2>
+            <div>
+              <small>01 / Work</small>
+              <h2>Selected projects</h2>
+            </div>
             <div className="filters">
               {filters.map((f) => (
                 <button
@@ -361,7 +380,12 @@ export default function Portfolio({
                   }
                   key={p.repo}
                   onClick={(e) => {
-                    if (!(e.target as Element).closest("a")) details(p);
+                    if (!(e.target as Element).closest("a")) {
+                      e.currentTarget
+                        .querySelector("button")
+                        ?.focus({ preventScroll: true });
+                      details(p);
+                    }
                   }}
                 >
                   <img
@@ -373,13 +397,18 @@ export default function Portfolio({
                     }}
                   />
                   <div className="body">
+                    <small>{p.categories.join(" / ")}</small>
                     <h3>
-                      <button aria-haspopup="dialog">
+                      <button
+                        aria-haspopup="dialog"
+                        aria-label={"Explore " + p.title}
+                      >
                         {p.title}
                         <ArrowUpRight />
                       </button>
                     </h3>
                     <p>{p.problem}</p>
+                    {p.caveat && <p className="notice">{p.caveat}</p>}
                     <ul>
                       {p.features.map((f) => (
                         <li key={f}>{f}</li>
@@ -396,7 +425,24 @@ export default function Portfolio({
               ))}
           </div>
         </section>
-        <section id="experience">
+        <section tabIndex={-1} id="about">
+          <div className="portrait glass">
+            <img src="/portrait.webp" loading="lazy" alt={developer.fullName} />
+          </div>
+          <div>
+            <small>02 / About me</small>
+            <h2>{developer.headline}</h2>
+            <p>{config.about.description}</p>
+            <h3>Interests</h3>
+            <ul>
+              {config.about.interests.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <section tabIndex={-1} id="experience">
+          <small>03 / Timeline</small>
           <h2>Experience</h2>
           {config.internships.map((job) => (
             <div className="job" key={job.company}>
@@ -409,7 +455,8 @@ export default function Portfolio({
             </div>
           ))}
         </section>
-        <section id="skills">
+        <section tabIndex={-1} id="skills">
+          <small>04 / Toolkit</small>
           <h2>Skills</h2>
           {Object.entries(config.skills).map(([group, list]) => (
             <div key={group} className="skill">
@@ -422,7 +469,8 @@ export default function Portfolio({
             </div>
           ))}
         </section>
-        <section id="education">
+        <section tabIndex={-1} id="education">
+          <small>05 / Studies</small>
           <h2>Education</h2>
           <div className="schools">
             {config.education.map((e) => (
@@ -431,6 +479,7 @@ export default function Portfolio({
                 <h3>{e.degree}</h3>
                 <p>{e.institution}</p>
                 <b>{e.grade}</b>
+                <p>{e.details}</p>
               </div>
             ))}
           </div>
@@ -442,7 +491,8 @@ export default function Portfolio({
             </div>
           ))}
         </section>
-        <section id="contact">
+        <section tabIndex={-1} id="contact">
+          <small>06 / Contact</small>
           <h2>Get in touch</h2>
           <div className="actions">
             <a href={"mailto:" + contact.email}>{contact.email}</a>
@@ -456,6 +506,7 @@ export default function Portfolio({
           <div className="actions">
             <Social />
             <Resume />
+            <a href="#home">Back to top ↑</a>
           </div>
         </section>
       </main>
@@ -490,6 +541,12 @@ export default function Portfolio({
             <p>{selected.problem}</p>
             <h3>Approach</h3>
             <p>{selected.approach}</p>
+            <h3>Features</h3>
+            <ul>
+              {selected.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
             <h3>Architecture</h3>
             <div className="flow">
               {selected.flow.map((step, i) => (

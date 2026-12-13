@@ -79,3 +79,39 @@ test("résumé download is a PDF", async ({ page, request }) => {
   expect(file.ok()).toBeTruthy();
   expect((await file.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
+test("research disclosures, demos and keyboard focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/myworks");
+  const cards = page.locator("article");
+  await expect(cards.getByText("Live demo")).toHaveCount(2);
+  await expect(cards.first()).toContainText("For research use only");
+  await expect(cards.nth(2)).toContainText("simulated probabilities");
+  await expect(cards.nth(2)).toContainText(
+    "Flask inference endpoint is separate",
+  );
+  for (const card of await cards.all()) {
+    const button = card.getByRole("button");
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(button).toBeFocused();
+  }
+  await expect(page.locator("#about li")).toHaveCount(6);
+});
+test("without WebGL, content and fallback remain available", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: () => null,
+    });
+  });
+  await page.goto("/");
+  await expect(page.locator(".fallback")).toBeVisible();
+  await page.getByRole("button", { name: "Pause aurora" }).click();
+  await expect(
+    page.getByRole("button", { name: "Pause aurora" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("article")).toHaveCount(6);
+});

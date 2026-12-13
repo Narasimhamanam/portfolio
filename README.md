@@ -1,8 +1,14 @@
-# Narasimha Manam · Liquid Aurora
+# Narasimha Manam · Refraction
 
 A responsive portfolio built with React 18, Vite, strict TypeScript, React Router, Lenis and Motion. The fonts, project captures and résumé are served locally. The site requires no API keys.
 
-![Desktop portfolio preview](public/preview.jpg)
+## Rendering
+
+The hero uses a procedural WebGL 2 trefoil in `src/studio/Prism.tsx`. The tube shares vertices between faces. The fragment shader approximates a glass surface using reflected and refracted directions in an analytic lighting environment. It requires no model, texture or remote asset.
+
+Animation is capped at 30 fps and stops outside the viewport, in hidden tabs, in project dialogs and on pause. Devices with a coarse pointer or up to four logical cores receive one frame at up to 480 pixels per side. Reduced motion disables scrolling interpolation and decorative animation. A CSS sculpture remains available if WebGL is unavailable or loses context.
+
+The Open Graph image is the existing `public/preview.jpg`. It still depicts the earlier design.
 
 ## Development
 
