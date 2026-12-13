@@ -142,6 +142,7 @@ export interface Project {
   flow: string[];
   built: string;
   demo?: string;
+  caveat?: string;
 }
 export const projects: Project[] = [
   {
@@ -155,6 +156,7 @@ export const projects: Project[] = [
     stack: ["React", "FastAPI", "PostgreSQL", "XGBoost"],
     approach:
       "Keep dataset provenance and evaluation results visible alongside model explanations. The platform is for research use only.",
+    caveat: "For research use only.",
     flow: ["React workspace", "FastAPI", "Cohort data & models"],
     built:
       "I connected the dataset registry, model reports and literature retrieval in one research workspace.",
@@ -180,6 +182,8 @@ export const projects: Project[] = [
     title: "AI Loan Risk System",
     repo: "AI-Loan-Risk-System",
     image: "loan",
+    caveat:
+      "Rule-based thresholds and simulated probabilities. The Flask inference endpoint is separate.",
     categories: ["Machine learning"],
     problem:
       "Explore how income and credit history affect a simulated loan decision.",
